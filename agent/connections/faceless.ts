@@ -1,0 +1,8 @@
+import { connect } from "@vercel/connect/eve";
+import { defineMcpClientConnection } from "eve/connections";
+
+export default defineMcpClientConnection({
+  url: "https://faceless.so/api/v1/mcp",
+  description: "Create, render, and publish AI-generated short videos.",
+  auth: connect({ connector: "faceless.so/" + process.env.VERCEL_PROJECT_ID, autoProvision: true }),
+});
